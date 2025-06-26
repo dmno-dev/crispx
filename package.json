@@ -1,0 +1,21 @@
+{
+  "name": "crispx",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "crispx": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build:wasm": "cd rust-core && wasm-pack build --target nodejs --out-dir ../dist/wasm --release",
+    "build:ts": "bun build cli.ts --outdir dist --target node --external ./wasm/crispx.js",
+    "build": "bun run build:wasm && bun run build:ts",
+    "crispx": "node dist/cli.js"
+  },
+  "devDependencies": {
+    "@types/node": "latest"
+  }
+}

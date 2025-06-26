@@ -1,0 +1,9 @@
+node_modules
+bun.lock
+.magent
+target
+pkg
+dist
+sample-images
+sample-output
+debug
